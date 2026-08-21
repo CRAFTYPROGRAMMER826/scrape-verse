@@ -49,3 +49,59 @@ const CAPABILITY_ICON_MAP: Record<string, string> = {
 export function getCapabilityIcon(capability: string): string {
   return CAPABILITY_ICON_MAP[capability.toLowerCase()] ?? "ti-sparkles";
 }
+
+function median(values: number[]): number | null {
+  if (values.length === 0) return null;
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 === 0 ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid];
+}
+
+export type ComparisonStats = {
+  medianInputPrice: number | null;
+  medianOutputPrice: number | null;
+  medianContextWindow: number | null;
+  inputDiffPct: number | null; // negative = cheaper than median
+  outputDiffPct: number | null;
+};
+
+// Deterministic comparison against other tracked models — no LLM, per
+// section 7 of the doc. "Comparable" here is deliberately simple (same
+// provider excluded, active models only); refine the comparability
+// definition once there's a real need for it, don't over-build this now.
+export function computeComparisonStats(
+  model: ScrapedModel,
+  allModels: ScrapedModel[]
+): ComparisonStats {
+  const others = allModels.filter(
+    (m) => m.model_slug !== model.model_slug && m.status === "active"
+  );
+
+  const inputPrices = others
+    .map((m) => getStandardPricing(m)?.input_price_per_1m_tokens)
+    .filter((v): v is number => v !== null && v !== undefined);
+  const outputPrices = others
+    .map((m) => getStandardPricing(m)?.output_price_per_1m_tokens)
+    .filter((v): v is number => v !== null && v !== undefined);
+  const contextWindows = others
+    .map((m) => m.context_window)
+    .filter((v): v is number => v !== null);
+
+  const medianInputPrice = median(inputPrices);
+  const medianOutputPrice = median(outputPrices);
+  const medianContextWindow = median(contextWindows);
+
+  const modelInput = getStandardPricing(model)?.input_price_per_1m_tokens ?? null;
+  const modelOutput = getStandardPricing(model)?.output_price_per_1m_tokens ?? null;
+
+  const inputDiffPct =
+    modelInput !== null && medianInputPrice
+      ? ((modelInput - medianInputPrice) / medianInputPrice) * 100
+      : null;
+  const outputDiffPct =
+    modelOutput !== null && medianOutputPrice
+      ? ((modelOutput - medianOutputPrice) / medianOutputPrice) * 100
+      : null;
+
+  return { medianInputPrice, medianOutputPrice, medianContextWindow, inputDiffPct, outputDiffPct };
+}

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ScrapedModel } from "@/types/model";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 import { CapabilityIcons } from "@/components/shared/CapabilityIcons";
@@ -72,7 +73,15 @@ export function ComparisonTable({
                   isRecent ? "bg-red-50" : ""
                 }`}
               >
-                <td className="px-3 py-2.5 font-medium">{model.model_name}</td>
+                <td className="px-3 py-2.5 font-medium">
+                  {model.model_slug ? (
+                    <Link href={`/model/${model.model_slug}`} className="hover:underline">
+                      {model.model_name}
+                    </Link>
+                  ) : (
+                    model.model_name
+                  )}
+                </td>
                 <td className="px-3 py-2.5 text-gray-600">{model.provider}</td>
                 <td className="px-3 py-2.5">
                   <StatusBadge status={model.status} />
