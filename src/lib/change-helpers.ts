@@ -43,19 +43,19 @@ export function getChangeVisual(event: ChangeEvent) {
   const category = classifyChange(event);
   switch (category) {
     case "price_increase":
-      return { Icon: ArrowUp, bg: "bg-red-100", color: "text-red-700" };
+      return { Icon: ArrowUp, bg: "bg-red-500" };
     case "price_decrease":
-      return { Icon: ArrowDown, bg: "bg-green-100", color: "text-green-700" };
+      return { Icon: ArrowDown, bg: "bg-green-500" };
     case "spec_increase":
-      return { Icon: ArrowUp, bg: "bg-green-100", color: "text-green-700" };
+      return { Icon: ArrowUp, bg: "bg-green-500" };
     case "spec_decrease":
-      return { Icon: ArrowDown, bg: "bg-red-100", color: "text-red-700" };
+      return { Icon: ArrowDown, bg: "bg-red-500" };
     case "deprecation":
-      return { Icon: Clock, bg: "bg-amber-100", color: "text-amber-700" };
+      return { Icon: Clock, bg: "bg-amber-500" };
     case "retirement":
-      return { Icon: Clock, bg: "bg-gray-100", color: "text-gray-600" };
+      return { Icon: Clock, bg: "bg-gray-400" };
     case "new_model":
-      return { Icon: Plus, bg: "bg-green-100", color: "text-green-700" };
+      return { Icon: Plus, bg: "bg-green-500" };
   }
 }
 

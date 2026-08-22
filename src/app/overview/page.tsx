@@ -1,5 +1,7 @@
+import { Table2, Activity } from "lucide-react";
 import { getModels, getChangeEvents } from "@/lib/api";
 import { StatCard } from "@/components/overview/StatCard";
+import { QuickNavCard } from "@/components/overview/QuickNavCard";
 import { ChangeCard } from "@/components/changes/ChangeCard";
 import { SelfHealingStatus, ScraperHealth } from "@/components/shared/SelfHealingStatus";
 
@@ -8,7 +10,7 @@ import { SelfHealingStatus, ScraperHealth } from "@/components/shared/SelfHealin
 const MOCK_HEALTH: ScraperHealth = {
   status: "healthy",
   last_run_at: new Date(Date.now() - 4 * 60 * 1000).toISOString(),
-  note: null,
+  note: "No adaptation needed",
 };
 
 export default async function OverviewPage() {
@@ -17,7 +19,7 @@ export default async function OverviewPage() {
   const providerCount = new Set(models.map((m) => m.provider)).size;
   const recentChanges = [...changes]
     .sort((a, b) => new Date(b.detected_at).getTime() - new Date(a.detected_at).getTime())
-    .slice(0, 5);
+    .slice(0, 3);
 
   const sevenDaysAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
   const changesLast7d = changes.filter(
@@ -34,15 +36,30 @@ export default async function OverviewPage() {
       <div className="mb-8 grid grid-cols-4 gap-3">
         <StatCard label="Providers tracked" value={providerCount} />
         <StatCard label="Models tracked" value={models.length} />
-        <StatCard label="Changes this week" value={changesLast7d} emphasis="danger" />
+        <StatCard label="Changes this week" value={changesLast7d} emphasis="highlight" />
         <StatCard label="Last scrape" value="4m ago" />
       </div>
 
       <h2 className="mb-3 text-sm font-medium text-gray-700">Recent changes</h2>
-      <div className="flex flex-col gap-2">
+      <div className="mb-6 flex flex-col gap-2">
         {recentChanges.map((event) => (
           <ChangeCard key={event.event_id} event={event} showExplainButton={false} />
         ))}
+      </div>
+
+      <div className="grid grid-cols-2 gap-3">
+        <QuickNavCard
+          href="/comparison"
+          icon={Table2}
+          title="Model comparison"
+          subtitle="Sort and filter all tracked models"
+        />
+        <QuickNavCard
+          href="/changes"
+          icon={Activity}
+          title="Change feed"
+          subtitle="See everything that changed, in order"
+        />
       </div>
     </div>
   );

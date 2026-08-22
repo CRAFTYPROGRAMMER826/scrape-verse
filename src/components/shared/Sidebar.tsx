@@ -15,7 +15,12 @@ export function Sidebar() {
 
   return (
     <aside className="w-56 shrink-0 border-r border-gray-200 bg-white px-3 py-4">
-      <div className="mb-6 px-2 text-sm font-semibold">Inference Radar</div>
+      <div className="mb-6 flex items-center gap-2 px-2">
+        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-accent-500">
+          <span className="h-2 w-2 rounded-full bg-white" />
+        </span>
+        <span className="text-sm font-semibold text-gray-900">Inference Radar</span>
+      </div>
       <nav className="flex flex-col gap-0.5">
         {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
           const active = pathname?.startsWith(href);
@@ -23,13 +28,13 @@ export function Sidebar() {
             <Link
               key={href}
               href={href}
-              className={`flex items-center gap-2 rounded-md px-2 py-1.5 text-sm ${
+              className={`flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm transition-colors ${
                 active
                   ? "bg-gray-100 font-medium text-gray-900"
-                  : "text-gray-600 hover:bg-gray-50"
+                  : "text-gray-500 hover:bg-gray-50 hover:text-gray-900"
               }`}
             >
-              <Icon size={16} />
+              <Icon size={16} className={active ? "text-accent-600" : ""} />
               {label}
             </Link>
           );

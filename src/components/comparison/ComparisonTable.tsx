@@ -47,17 +47,17 @@ export function ComparisonTable({
   }
 
   return (
-    <div className="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+    <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
       <table className="w-full min-w-[720px] border-collapse text-sm">
         <thead>
-          <tr className="border-b border-gray-200 text-left text-xs text-gray-500">
-            <th className="px-3 py-2 font-normal">Model</th>
-            <th className="px-3 py-2 font-normal">Provider</th>
-            <th className="px-3 py-2 font-normal">Status</th>
-            <th className="px-3 py-2 text-right font-normal">Input $/M</th>
-            <th className="px-3 py-2 text-right font-normal">Output $/M</th>
-            <th className="px-3 py-2 text-right font-normal">Context</th>
-            <th className="px-3 py-2 font-normal">Capabilities</th>
+          <tr className="sticky top-0 border-b border-gray-200 bg-white text-left text-[11px] uppercase tracking-wide text-gray-400">
+            <th className="px-3 py-2 font-medium">Model</th>
+            <th className="px-3 py-2 font-medium">Provider</th>
+            <th className="px-3 py-2 font-medium">Status</th>
+            <th className="px-3 py-2 text-right font-medium">Input $/M</th>
+            <th className="px-3 py-2 text-right font-medium">Output $/M</th>
+            <th className="px-3 py-2 text-right font-medium">Context</th>
+            <th className="px-3 py-2 font-medium">Capabilities</th>
           </tr>
         </thead>
         <tbody>
@@ -70,7 +70,7 @@ export function ComparisonTable({
               <tr
                 key={model.model_slug ?? model.model_name}
                 className={`border-b border-gray-100 last:border-0 ${
-                  isRecent ? "bg-red-50" : ""
+                  isRecent ? "bg-red-50 hover:bg-red-100/70" : "hover:bg-gray-50"
                 }`}
               >
                 <td className="px-3 py-2.5 font-medium">
@@ -86,13 +86,13 @@ export function ComparisonTable({
                 <td className="px-3 py-2.5">
                   <StatusBadge status={model.status} />
                 </td>
-                <td className="px-3 py-2.5 text-right">
+                <td className="px-3 py-2.5 text-right font-mono tabular-nums">
                   {formatPrice(pricing?.input_price_per_1m_tokens ?? null)}
                 </td>
-                <td className="px-3 py-2.5 text-right">
+                <td className="px-3 py-2.5 text-right font-mono tabular-nums">
                   {formatPrice(pricing?.output_price_per_1m_tokens ?? null)}
                 </td>
-                <td className="px-3 py-2.5 text-right">
+                <td className="px-3 py-2.5 text-right font-mono tabular-nums">
                   {formatContextWindow(model.context_window)}
                 </td>
                 <td className="px-3 py-2.5">

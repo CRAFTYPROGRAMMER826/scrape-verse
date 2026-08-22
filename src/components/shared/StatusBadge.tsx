@@ -16,7 +16,9 @@ export function StatusBadge({ status }: StatusBadgeProps) {
   const style = STATUS_STYLES[status.toLowerCase()] ?? "bg-gray-100 text-gray-600";
 
   return (
-    <span className={`inline-block rounded px-2 py-0.5 text-xs font-medium ${style}`}>
+    <span
+      className={`inline-block rounded-full px-2 py-0.5 text-[11px] font-medium uppercase tracking-wide ${style}`}
+    >
       {status}
     </span>
   );
